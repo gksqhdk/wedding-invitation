@@ -30,7 +30,7 @@
   Modern editorial invitation — a clean white page, champagne gold accents,
   charcoal serif type, generous air. Same story as the original invitation,
   laid out after the NiftyHands style.
-  Photos are shown big and whole — swipe cards, a tall photo stream,
+  Photos are shown big and whole — swipe cards,
   never enlarged, never opened in a popup.
 */
 
@@ -218,7 +218,7 @@ img{
   box-shadow:0 5px 12px rgba(154,122,69,.3);
 }
 
-/* ---------- gallery: big swipe cards + tall stream ---------- */
+/* ---------- gallery: big swipe cards ---------- */
 .car{
   margin:28px calc(var(--pad) * -1) 0; padding:6px 18px 14px;
   display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain;
@@ -245,14 +245,6 @@ img{
 .car-btn svg{ width:17px; height:17px; }
 .car-count{ font-family:'Cormorant Garamond', serif; font-size:15px; letter-spacing:.14em; color:var(--muted); font-variant-numeric:lining-nums; }
 .car-count b{ color:var(--ink); font-weight:600; }
-
-.stream{ margin-top:34px; display:flex; flex-direction:column; gap:18px; }
-.shot{
-  margin:0; width:100%; aspect-ratio:3 / 4; overflow:hidden; border-radius:18px;
-  background:var(--paper); box-shadow:0 12px 30px rgba(43,39,36,.11), 0 0 0 1px rgba(43,39,36,.04);
-  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
-}
-.shot img{ width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
 
 /* ---------- directions ---------- */
 .place{ margin-top:28px; text-align:center; }
@@ -530,17 +522,6 @@ img{
       <button type="button" class="car-btn" id="carNext" aria-label="다음 사진">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
       </button>
-    </div>
-
-    <div class="stream" aria-label="큰 사진 모아보기">
-      <figure class="shot"><img src="../assets/wed-01.jpg" alt="초원에서 면사포를 쓴 신부의 이마에 입을 맞추는 신랑" draggable="false" decoding="async"></figure>
-      <figure class="shot"><img src="../assets/wed-02.jpg" alt="노을 진 바다 앞에 나란히 서 있는 신랑 신부" draggable="false" decoding="async"></figure>
-      <figure class="shot"><img src="../assets/wed-03.jpg" alt="푸른 잔디 위에서 신부를 들어 올린 신랑" draggable="false" decoding="async"></figure>
-      <figure class="shot"><img src="../assets/wed-04.jpg" alt="노을 진 바다를 등지고 부케를 던지는 신부와 신랑" draggable="false" decoding="async"></figure>
-      <figure class="shot"><img src="../assets/wed-05.jpg" alt="풍력발전기와 오픈카 앞에서 선글라스를 쓴 신랑 신부" draggable="false" decoding="async"></figure>
-      <figure class="shot"><img src="../assets/wed-06.jpg" alt="순백 스튜디오에서 나란히 선 신랑 신부" draggable="false" decoding="async"></figure>
-      <figure class="shot"><img src="../assets/wed-07.jpg" alt="꽃으로 가득한 소파에 기대어 앉은 신부" draggable="false" decoding="async"></figure>
-      <figure class="shot"><img src="../assets/wed-08.jpg" alt="스튜디오 의자에 앉아 있는 신랑" draggable="false" decoding="async"></figure>
     </div>
   </section>
 
@@ -963,7 +944,7 @@ img{
   function onGallery(node){
     if(!node) return false;
     if(node === document || node === window) return false;
-    try{ return !!(node.closest && node.closest('.car, .slide, .stream, .shot, .duo, .duo-img')); }catch(err){ return false; }
+    try{ return !!(node.closest && node.closest('.car, .slide, .duo, .duo-img')); }catch(err){ return false; }
   }
 
   /* iOS Safari / WKWebView pinch gesture events */
