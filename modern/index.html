@@ -97,7 +97,6 @@ img{
   transition:transform .15s ease, background-color .25s ease, color .25s ease;
 }
 .outline-btn:active{ transform:scale(.97); background:var(--ink); color:#fff; }
-.outline-btn.sm{ min-height:42px; padding:0 20px; font-size:12.5px; letter-spacing:.12em; text-indent:.12em; }
 
 /* ---------- intro (opening video) ---------- */
 .intro{ position:relative; display:flex; flex-direction:column; min-height:100vh; min-height:100svh; background:var(--bg); }
@@ -123,6 +122,20 @@ img{
 .intro-hero .ih-script span{ display:block; }
 .intro-hero .ih-script span:nth-child(2){ transform:translateX(10px); }
 .intro-hero .ih-script span:nth-child(3){ transform:translateX(20px); }
+/* handwriting reveal for the hero script (only when motion is allowed; otherwise the lines stay fully visible) */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes ihDateIn{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes ihScriptWrite{
+    from{ clip-path:inset(-12% 100% -18% -6%); opacity:0; }
+    12%{ opacity:1; }
+    to{ clip-path:inset(-12% -6% -18% -6%); opacity:1; }
+  }
+  .intro-hero .ih-date{ animation:ihDateIn .9s ease .15s both; }
+  .intro-hero .ih-script span{ clip-path:inset(-12% 100% -18% -6%); opacity:0; animation:ihScriptWrite 1s ease-out both; }
+  .intro-hero .ih-script span:nth-child(1){ animation-duration:1.0s; animation-delay:.5s; }
+  .intro-hero .ih-script span:nth-child(2){ animation-duration:.8s; animation-delay:1.35s; }
+  .intro-hero .ih-script span:nth-child(3){ animation-duration:.95s; animation-delay:2.05s; }
+}
 .intro-ctrls{ position:absolute; right:14px; bottom:18px; z-index:4; display:flex; align-items:center; gap:8px; }
 .intro-ctl{
   height:44px; min-width:44px; padding:0; display:inline-flex; align-items:center; justify-content:center;
@@ -180,7 +193,6 @@ img{
   font-size:17px; letter-spacing:.16em; color:var(--ink); font-weight:500;
 }
 .h-venue{ margin:12px 0 0; font-family:'Noto Serif KR', serif; font-weight:500; font-size:15px; letter-spacing:.16em; text-indent:.16em; color:var(--ink); }
-.hero-btns{ margin-top:26px; display:flex; justify-content:center; gap:10px; }
 
 /* ---------- greeting ---------- */
 .greeting .lead{
@@ -191,7 +203,6 @@ img{
 .parents p{ margin:0; }
 .parents .pname{ font-weight:500; color:var(--ink2); letter-spacing:.04em; }
 .parents b{ font-weight:600; font-size:14px; letter-spacing:.08em; color:var(--ink); margin-left:2px; }
-.btn-row{ margin-top:28px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
 
 /* ---------- two solo portraits ---------- */
 .duo{ padding:70px var(--pad) 0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
@@ -349,9 +360,6 @@ img{
 .loc-bus li{ display:flex; align-items:baseline; gap:10px; }
 .loc-bus li + li{ margin-top:3px; }
 .loc-bus .k{ flex:0 0 30px; font-weight:600; font-size:12px; color:var(--gold-tx); letter-spacing:.02em; }
-.meal{ max-width:348px; margin:26px auto 0; text-align:center; font-family:'Noto Serif KR', serif; font-size:12px; color:var(--ink2); }
-.meal .k{ font-weight:600; letter-spacing:.1em; color:var(--ink); margin-right:10px; }
-.meal .ph{ color:var(--muted); }
 
 /* ---------- rsvp ---------- */
 .rsvp{ text-align:center; }
@@ -547,9 +555,6 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
     <div class="h-rule" aria-hidden="true"></div>
     <p class="h-date">2027. 05. 15. SATURDAY · PM 6:50</p>
     <p class="h-venue">더뉴컨벤션 제니스홀 5층</p>
-    <div class="hero-btns">
-      <a class="outline-btn" href="#place">오시는 길</a>
-    </div>
   </header>
 
   <!-- ================= GREETING ================= -->
@@ -566,10 +571,6 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
     <div class="parents">
       <p><span class="pname">장석원</span> · <span class="pname">조은자</span> 의 장남 <b>장현종</b></p>
       <p><span class="pname">한보석</span> · <span class="pname">이춘자</span> 의 장녀 <b>한아름</b></p>
-    </div>
-    <div class="btn-row">
-      <a class="outline-btn sm" href="#place">오시는 길</a>
-      <a class="outline-btn sm" href="#gift">마음 전하실 곳</a>
     </div>
   </section>
 
@@ -772,8 +773,6 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
         </div>
       </div>
     </div>
-
-    <p class="meal"><span class="k">식사 안내</span><span class="ph">[식사 안내 입력]</span></p>
   </section>
 
   <!-- ================= RSVP ================= -->
