@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <title>장현종 ♥ 한아름 청첩장</title>
 <style>
 /*
@@ -104,7 +105,25 @@ img{
 .intro-video{ display:block; width:100%; height:auto; aspect-ratio:720 / 1048; object-fit:cover; pointer-events:auto; }
 .intro-fade{ position:absolute; left:0; right:0; bottom:0; height:8%; pointer-events:none;
   background:linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 100%); }
-.intro-ctrls{ position:absolute; right:14px; bottom:18px; display:flex; align-items:center; gap:8px; }
+.intro-hero{
+  position:absolute; inset:0; z-index:3; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; padding:30px 20px 72px;
+}
+.intro-hero .ih-date{
+  margin:0; text-align:center; font-family:'Cormorant Garamond', serif; font-weight:500;
+  font-size:15.5px; letter-spacing:.18em; text-indent:.18em; color:#fff; line-height:1.3;
+  text-shadow:0 1px 2px rgba(0,0,0,.38), 0 2px 14px rgba(0,0,0,.42);
+}
+.intro-hero .ih-script{
+  margin:auto 0 0; display:flex; flex-direction:column; align-items:center; text-align:center;
+  font-family:'Alex Brush', cursive; font-weight:400; font-size:60px; line-height:.86;
+  color:#EFA53C;
+  text-shadow:0 1px 2px rgba(92,46,4,.30), 0 3px 16px rgba(70,34,0,.30);
+}
+.intro-hero .ih-script span{ display:block; }
+.intro-hero .ih-script span:nth-child(2){ transform:translateX(10px); }
+.intro-hero .ih-script span:nth-child(3){ transform:translateX(20px); }
+.intro-ctrls{ position:absolute; right:14px; bottom:18px; z-index:4; display:flex; align-items:center; gap:8px; }
 .intro-ctl{
   height:44px; min-width:44px; padding:0; display:inline-flex; align-items:center; justify-content:center;
   border-radius:999px; border:1px solid rgba(255,255,255,.4); cursor:pointer;
@@ -246,34 +265,39 @@ img{
 .car-count{ font-family:'Cormorant Garamond', serif; font-size:15px; letter-spacing:.14em; color:var(--muted); font-variant-numeric:lining-nums; }
 .car-count b{ color:var(--ink); font-weight:600; }
 
-/* ---------- directions ---------- */
-.place{ margin-top:28px; text-align:center; }
-.p-ven{ margin:0; font-family:'Noto Serif KR', serif; font-weight:600; font-size:17px; letter-spacing:.12em; color:var(--ink); }
-.p-ven span{ font-weight:500; font-size:13.5px; letter-spacing:.06em; color:var(--gold-tx); margin-left:4px; }
-.p-addr{ margin:8px 0 0; font-family:'Pretendard', sans-serif; font-size:12.5px; color:var(--ink2); line-height:1.6; }
-.acct, .p-addr, .acc-row .who, .bus-list .v{ -webkit-user-select:text; user-select:text; }
-.addr-copy{
-  display:inline-flex; align-items:center; min-height:44px; margin-top:2px; padding:0 16px;
-  border:0; background:none; color:var(--gold-tx); font-family:'Noto Serif KR', serif; font-size:11.5px;
-  text-decoration:underline; text-underline-offset:3px; cursor:pointer; letter-spacing:.04em;
+/* ---------- directions (NiftyHands style) ---------- */
+.loc-addr{
+  margin:26px 0 0; text-align:center; font-family:'Noto Serif KR', serif; font-weight:400;
+  font-size:14.5px; line-height:1.9; letter-spacing:.02em; color:var(--ink);
 }
-.addr-copy:active{ opacity:.6; }
+.loc-addr span{ display:block; }
+.loc-addr .loc-venue{ color:var(--ink2); }
+.acct, .loc-addr, .acc-row .who, .loc-body .sel{ -webkit-user-select:text; user-select:text; }
+.loc-copy{
+  display:flex; align-items:center; justify-content:center; gap:4px; min-height:36px; margin:2px auto 0; padding:0 10px;
+  border:0; background:none; color:var(--gold-tx); font-family:'Noto Serif KR', serif; font-size:11px;
+  letter-spacing:.06em; text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+.loc-copy:active{ opacity:.6; }
+.loc-copy svg{ width:11px; height:11px; }
 
-.steps{ max-width:292px; margin:18px auto 0; display:flex; flex-direction:column; gap:12px; text-align:left; }
-.step{ display:flex; align-items:flex-start; gap:12px; }
-.step .dot{
-  flex:0 0 auto; width:25px; height:25px; border-radius:50%; border:1px solid var(--gold); color:var(--gold-tx);
-  display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond', serif; font-size:13px; font-weight:600; margin-top:1px;
+.loc-card{ margin-top:12px; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:#fff; }
+.loc-map{ position:relative; width:100%; aspect-ratio:4 / 3; overflow:hidden; background:#EEEAE3; }
+.loc-leaflet{ position:absolute; inset:0; z-index:1; }
+.loc-fallback{
+  position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center;
+  padding:8px; background:#fff;
 }
-.step .tx{ font-family:'Noto Serif KR', serif; font-size:13px; line-height:1.55; color:var(--ink2); }
-.step .tx b{ font-weight:600; color:var(--ink); }
-.step .tx small{ display:block; font-size:11.5px; color:var(--muted); font-family:'Pretendard', sans-serif; }
+.loc-map.is-live .loc-fallback{ display:none; }
+.loc-fallback svg{ display:block; width:100%; height:auto; }
+.loc-map .leaflet-container{ width:100%; height:100%; background:#EEEAE3; font-family:'Pretendard', sans-serif; }
+.loc-map .leaflet-control-attribution{
+  font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; font-size:10px; letter-spacing:0;
+  line-height:1.5; padding:0 6px; background:rgba(255,255,255,.82); color:#7E776C;
+}
+.loc-map .leaflet-control-attribution a{ color:#8B8479; }
+.loc-map .leaflet-pane, .loc-map .leaflet-map-pane{ transform-origin:0 0; }
 
-.card{
-  max-width:348px; margin:22px auto 0; border:1px solid var(--line); border-radius:18px; background:#fff;
-  box-shadow:0 14px 32px rgba(43,39,36,.06);
-}
-.mapcard{ padding:12px 10px 6px; }
 .mapsvg{ display:block; width:100%; height:auto; }
 .mapsvg .rd-edge{ stroke:var(--map-edge); }
 .mapsvg .rd-fill{ stroke:var(--map-road); }
@@ -291,65 +315,145 @@ img{
 .mapsvg .walk{ stroke:var(--map-rose); }
 .mapsvg .roof{ fill:var(--map-rose); }
 .mapsvg .bldg{ fill:var(--ink2); }
-.map-note{ margin:2px 0 4px; text-align:center; font-family:'Pretendard', sans-serif; font-size:11px; letter-spacing:.04em; color:var(--muted); }
 
-.bus{ padding:16px 18px 12px; text-align:left; }
-.bus h3{ margin:0; font-family:'Noto Serif KR', serif; font-weight:600; font-size:15px; letter-spacing:.16em; color:var(--ink); }
-.bus-list{ margin:9px 0 0; padding:0; list-style:none; }
-.bus-list li{ display:flex; align-items:baseline; gap:12px; padding:8px 0; border-top:1px dashed var(--line); }
-.bus-list li:first-child{ border-top:0; padding-top:2px; }
-.bus-list .k{ flex:0 0 42px; font-family:'Noto Serif KR', serif; font-weight:600; font-size:12px; letter-spacing:.04em; color:var(--gold-tx); }
-.bus-list .v{ flex:1 1 auto; font-family:'Noto Serif KR', serif; font-size:12.5px; line-height:1.5; color:var(--ink2); }
+.loc-nav{ display:flex; background:#F6F2EB; border-top:1px solid #DDD5C7; }
+.loc-nav a{
+  flex:1 1 0; min-width:0; height:48px; display:flex; align-items:center; justify-content:center; gap:6px;
+  font-family:'Noto Serif KR', serif; font-weight:500; font-size:12.5px; letter-spacing:.02em; color:var(--ink);
+  text-decoration:none; border-left:1px solid #DDD5C7; transition:background-color .2s ease;
+}
+.loc-nav a:first-child{ border-left:0; }
+.loc-nav a:active{ background:#EFE9DF; }
+.loc-nav a svg{ flex:0 0 auto; width:16px; height:16px; display:block; }
 
-.park{ padding:16px 18px 16px; text-align:left; }
-.park-hd{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.park-hd h3{ margin:0; font-family:'Noto Serif KR', serif; font-weight:600; font-size:15px; letter-spacing:.16em; color:var(--ink); }
-.park-tel{
-  display:inline-flex; align-items:center; min-height:44px; margin:-11px -4px; padding:0 4px;
-  font-family:'Cormorant Garamond', serif; font-variant-numeric:lining-nums; font-weight:600; font-size:16px;
-  letter-spacing:.07em; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--gold-soft);
+.loc-info{ margin-top:36px; display:flex; flex-direction:column; gap:28px; text-align:left; }
+.loc-head{ display:flex; align-items:center; gap:9px; }
+.loc-ic{
+  flex:0 0 auto; width:22px; height:22px; border:1px solid var(--gold); border-radius:4px;
+  display:inline-flex; align-items:center; justify-content:center; color:var(--gold-tx);
+  font-family:'Cormorant Garamond', serif; font-weight:600; font-size:14px; line-height:1;
 }
-.park-tel span{ font-family:'Noto Serif KR', serif; font-weight:400; font-size:11px; letter-spacing:.08em; color:var(--muted); margin-right:7px; }
-.park-tel:active{ opacity:.55; }
-.park-list{ margin:12px 0 0; padding:0; list-style:none; }
-.park-list li{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px dashed var(--line); }
-.park-list li:first-child{ border-top:0; padding-top:2px; }
-.park-list .k{ flex:0 0 auto; font-family:'Noto Serif KR', serif; font-weight:600; font-size:12px; letter-spacing:.04em; color:var(--ink); }
-.park-list .v{ flex:1 1 auto; text-align:right; font-family:'Noto Serif KR', serif; font-size:12.5px; line-height:1.45; color:var(--ink2); }
-.park-list .v b{ font-weight:600; color:var(--gold-tx); }
-.park-fee{ margin:10px 0 0; font-family:'Pretendard', sans-serif; font-size:11.5px; line-height:1.55; letter-spacing:.01em; color:var(--muted); }
-.park-route{ margin:12px 0 0; padding:12px 0 0; border-top:1px dashed var(--line); }
-.park-route-t{ margin:0 0 8px; font-family:'Noto Serif KR', serif; font-size:12px; letter-spacing:.03em; color:var(--ink2); }
-.park-route-t b{ font-weight:600; color:var(--ink); }
-.park-route ol{ margin:0; padding:0; list-style:none; }
-.park-route li{ display:flex; align-items:flex-start; gap:9px; font-family:'Noto Serif KR', serif; font-size:12px; line-height:1.45; color:var(--ink2); }
-.park-route li + li{ margin-top:6px; }
-.park-route .n{
-  flex:0 0 auto; width:19px; height:19px; border-radius:50%; border:1px solid var(--gold); color:var(--gold-tx);
-  display:inline-flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond', serif; font-size:11px; font-weight:600;
+.loc-ic svg{ width:13px; height:13px; display:block; }
+.loc-head h3{ margin:0; font-family:'Noto Serif KR', serif; font-weight:600; font-size:14.5px; letter-spacing:.08em; color:var(--gold-tx); }
+.loc-body{
+  margin:10px 0 0; font-family:'Noto Serif KR', serif; font-weight:400; font-size:12.8px;
+  line-height:1.8; color:var(--ink2); letter-spacing:.01em;
 }
-.park-route li b{ font-weight:600; color:var(--ink); }
-.park-reg{
-  margin:12px 0 0; padding:11px 13px; border-radius:12px; background:var(--cream);
-  font-family:'Noto Serif KR', serif; font-size:12px; line-height:1.5; color:var(--ink2);
-}
-.park-reg b{ font-weight:600; color:var(--ink); }
-.meal{ max-width:348px; margin:14px auto 0; text-align:center; font-family:'Noto Serif KR', serif; font-size:12px; color:var(--ink2); }
+.loc-body p{ margin:0; }
+.loc-body p + p{ margin-top:4px; }
+.loc-body b{ font-weight:600; color:var(--ink); }
+.loc-body small{ display:block; font-family:'Pretendard', sans-serif; font-weight:400; font-size:11.5px; line-height:1.65; color:var(--muted); letter-spacing:0; }
+.loc-body a{ color:var(--gold-tx); text-decoration:none; border-bottom:1px solid var(--gold-soft); }
+.loc-body a:active{ opacity:.6; }
+.loc-bus{ margin:0; padding:0; list-style:none; }
+.loc-bus li{ display:flex; align-items:baseline; gap:10px; }
+.loc-bus li + li{ margin-top:3px; }
+.loc-bus .k{ flex:0 0 30px; font-weight:600; font-size:12px; color:var(--gold-tx); letter-spacing:.02em; }
+.meal{ max-width:348px; margin:26px auto 0; text-align:center; font-family:'Noto Serif KR', serif; font-size:12px; color:var(--ink2); }
 .meal .k{ font-weight:600; letter-spacing:.1em; color:var(--ink); margin-right:10px; }
 .meal .ph{ color:var(--muted); }
 
-.btnrow{ margin-top:24px; display:flex; gap:10px; justify-content:center; }
-.btn{
-  flex:1 1 0; max-width:164px; min-height:48px; display:inline-flex; align-items:center; justify-content:center;
-  border-radius:12px; border:1px solid var(--ink); text-decoration:none; cursor:pointer; background:#fff;
-  font-family:'Noto Serif KR', serif; font-weight:500; font-size:13.5px; letter-spacing:.12em; text-indent:.12em;
-  color:var(--ink);
-  transition:transform .15s ease, background-color .25s ease, color .25s ease;
+/* ---------- rsvp ---------- */
+.rsvp{ text-align:center; }
+.rsvp-lead{
+  margin:24px 0 0; text-align:center; font-family:'Noto Serif KR', serif; font-weight:400;
+  font-size:13.5px; line-height:2; color:var(--ink2); letter-spacing:.01em;
 }
-.btn.primary{ background:var(--btn-dark); border-color:var(--btn-dark); color:#fff; }
-.btn:active{ transform:scale(.97); }
+.rsvp-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:50px; margin-top:26px; padding:0 34px; border:1px solid #C8B89E; border-radius:999px;
+  background:#fff; color:var(--ink); text-decoration:none;
+  font-family:'Noto Serif KR', serif; font-weight:500; font-size:13.5px; letter-spacing:.12em; text-indent:.12em;
+  box-shadow:0 8px 20px rgba(43,39,36,.06);
+  transition:transform .15s ease, background-color .25s ease, border-color .2s ease, color .25s ease;
+}
+.rsvp-btn svg{ width:15px; height:15px; color:var(--gold-tx); }
+.rsvp-btn:active{ transform:scale(.97); background:var(--ink); border-color:var(--ink); color:#fff; }
+
+.rsvp-btn{ cursor:pointer; -webkit-appearance:none; appearance:none; }
+html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
+
+.rsvp-modal{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  padding:16px; background:rgba(28,22,16,.48);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  opacity:0; visibility:hidden; transition:opacity .22s ease, visibility .22s;
+}
+.rsvp-modal.open{ opacity:1; visibility:visible; }
+.rsvp-dialog{
+  position:relative; width:100%; max-width:360px; max-height:calc(100svh - 32px); overflow-y:auto;
+  -webkit-overflow-scrolling:touch; background:#fff; border-radius:20px; padding:28px 22px 22px;
+  box-shadow:0 24px 60px rgba(28,22,16,.28), 0 0 0 1px rgba(176,141,87,.25);
+  transform:translateY(14px) scale(.985); transition:transform .25s ease;
+}
+.rsvp-modal.open .rsvp-dialog{ transform:none; }
+.rsvp-x{
+  position:absolute; top:7px; right:7px; width:44px; height:44px; padding:0; border:0; border-radius:50%;
+  background:none; color:var(--muted); display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.rsvp-x:active{ background:var(--paper); }
+.rsvp-x svg{ width:18px; height:18px; display:block; }
+.rsvp-dialog .kicker{ font-size:10px; }
+.rsvp-m-title{
+  margin:8px 0 0; text-align:center; font-family:'Noto Serif KR', serif; font-weight:600; font-size:19px;
+  letter-spacing:.22em; text-indent:.22em; color:var(--gold-tx); line-height:1.4;
+}
+.rsvp-rule{ width:28px; height:1px; background:var(--gold-soft); margin:14px auto 0; }
+.rsvp-form{ margin-top:18px; display:flex; flex-direction:column; gap:15px; }
+.rf-group{ border:0; margin:0; padding:0; min-width:0; }
+.rf-label{
+  display:flex; align-items:baseline; gap:5px; width:100%; margin:0 0 8px; padding:0;
+  font-family:'Noto Serif KR', serif; font-weight:500; font-size:12.5px; letter-spacing:.04em; color:var(--ink);
+}
+.rf-label .req{ color:var(--gold); font-size:11px; }
+.rf-label .opt{ color:var(--muted); font-family:'Pretendard', sans-serif; font-size:10.5px; font-weight:400; letter-spacing:0; }
+.rf-pills{ display:flex; flex-wrap:wrap; gap:7px; }
+.rf-pill{
+  flex:1 1 0; min-width:60px; min-height:42px; padding:0 10px; border-radius:999px;
+  border:1px solid #DDD5C7; background:#fff; color:var(--ink2); cursor:pointer;
+  font-family:'Noto Serif KR', serif; font-weight:500; font-size:12.5px; letter-spacing:.03em; white-space:nowrap;
+  -webkit-appearance:none; appearance:none;
+  transition:background-color .18s ease, color .18s ease, border-color .18s ease, transform .1s ease;
+}
+.rf-pill:active{ transform:scale(.97); }
+.rf-pill.on{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.rf-input, .rf-area{
+  display:block; width:100%; min-height:46px; padding:11px 14px; border:1px solid #DDD5C7; border-radius:12px;
+  background:#FCFBF8; color:var(--ink); font-family:'Pretendard', sans-serif; font-size:14px; line-height:1.5;
+  outline:none; -webkit-appearance:none; appearance:none;
+  transition:border-color .18s ease, background-color .18s ease;
+}
+.rf-area{ height:76px; resize:none; }
+.rf-input:focus, .rf-area:focus{ border-color:var(--gold); background:#fff; }
+.rf-input::placeholder, .rf-area::placeholder{ color:#B7AD9F; }
+.rf-group.invalid .rf-label{ color:#B4553F; }
+.rf-group.invalid .rf-input{ border-color:#C97B63; }
+.rf-group.invalid .rf-pill{ border-color:#D9A79A; }
+.rf-err{ margin:-4px 0 0; min-height:16px; font-family:'Pretendard', sans-serif; font-size:11.5px; line-height:1.4; color:#B4553F; text-align:center; }
+.rf-submit{
+  width:100%; min-height:50px; margin-top:0; border:0; border-radius:14px; cursor:pointer;
+  background:var(--btn-dark); color:#fff; font-family:'Noto Serif KR', serif; font-weight:500; font-size:14px;
+  letter-spacing:.16em; text-indent:.16em; -webkit-appearance:none; appearance:none;
+  transition:transform .12s ease, opacity .2s ease;
+}
+.rf-submit:active{ transform:scale(.98); }
+.rf-submit[disabled]{ opacity:.55; cursor:default; }
+.rsvp-form.hide{ display:none; }
+.rsvp-done{ display:none; padding:14px 0 2px; text-align:center; }
+.rsvp-done.show{ display:block; }
+.rsvp-done .ok{
+  width:54px; height:54px; margin:0 auto; border-radius:50%; border:1px solid var(--gold);
+  display:flex; align-items:center; justify-content:center; color:var(--gold-tx);
+}
+.rsvp-done .ok svg{ width:24px; height:24px; display:block; }
+.rsvp-done p{ margin:16px 0 0; font-family:'Noto Serif KR', serif; font-weight:400; font-size:14px; line-height:1.9; color:var(--ink); letter-spacing:.01em; }
+.rsvp-done .rf-submit{ margin-top:22px; }
 
 /* ---------- gift (always open) ---------- */
+.card{
+  max-width:348px; margin:22px auto 0; border:1px solid var(--line); border-radius:18px; background:#fff;
+  box-shadow:0 14px 32px rgba(43,39,36,.06);
+}
 .gift-card{ padding:4px 20px; }
 .acc-row{
   display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left;
@@ -409,6 +513,10 @@ img{
       </video>
       <audio id="bgm" loop preload="auto" playsinline aria-label="배경음악 only-one"><source src="../assets/bgm.mp3" type="audio/mpeg"></audio>
       <div class="intro-fade" aria-hidden="true"></div>
+      <div class="intro-hero" aria-hidden="true">
+        <p class="ih-date">May 15, 2027</p>
+        <p class="ih-script"><span>Happily</span><span>Ever</span><span>After</span></p>
+      </div>
       <div class="intro-ctrls">
         <button type="button" class="intro-ctl" id="introReplay" aria-label="영상 다시 보기">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 5.2v3.6h3.6"/></svg>
@@ -529,122 +637,154 @@ img{
   <section class="sec" id="place">
     <p class="kicker">LOCATION</p>
     <h2 class="sec-title">오시는 길</h2>
-    <div class="place">
-      <p class="p-ven">더뉴컨벤션 제니스홀 <span>5층</span></p>
-      <p class="p-addr" id="addrText">서울특별시 강서구 공항대로36길 57 (내발산동)</p>
-      <button type="button" class="addr-copy" data-copy="서울특별시 강서구 공항대로36길 57 (내발산동)" data-src="addrText">주소 복사</button>
-      <div class="steps">
-        <div class="step"><span class="dot">1</span><div class="tx"><b>5호선 발산역 7번 출구</b><small>출구에서 도보 2분</small></div></div>
-        <div class="step"><span class="dot">2</span><div class="tx"><b>더뉴컨벤션 단독건물</b><small>제니스홀 · 5층</small></div></div>
-      </div>
 
-      <div class="card mapcard" aria-label="발산역 주변 약도">
-        <svg class="mapsvg" viewBox="0 0 940 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5호선 발산역 7·8번 출구, NC백화점, 다이소, 이대서울병원, 더뉴컨벤션 약도">
-          <!-- 도로 -->
-          <g stroke-linecap="round" fill="none">
-            <g class="rd-edge">
-              <line x1="40" y1="250" x2="900" y2="250" stroke-width="52"/>
-              <line x1="520" y1="90" x2="520" y2="580" stroke-width="48"/>
-              <line x1="290" y1="110" x2="290" y2="560" stroke-width="38"/>
-              <line x1="290" y1="440" x2="520" y2="440" stroke-width="30"/>
-            </g>
-            <g class="rd-fill">
-              <line x1="40" y1="250" x2="900" y2="250" stroke-width="46"/>
-              <line x1="520" y1="90" x2="520" y2="580" stroke-width="42"/>
-              <line x1="290" y1="110" x2="290" y2="560" stroke-width="32"/>
-              <line x1="290" y1="440" x2="520" y2="440" stroke-width="24"/>
-            </g>
-          </g>
-          <!-- 방향 화살표 -->
-          <g class="arw" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <line x1="520" y1="66" x2="520" y2="30"/><path d="M508 42 L520 28 L532 42"/>
-            <line x1="520" y1="596" x2="520" y2="626"/><path d="M508 614 L520 628 L532 614"/>
-            <line x1="96" y1="200" x2="48" y2="200"/><path d="M62 188 L46 200 L62 212"/>
-            <line x1="856" y1="200" x2="900" y2="200"/><path d="M886 188 L902 200 L886 212"/>
-          </g>
-          <text x="544" y="56" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" letter-spacing="1">가양동 방향</text>
-          <text x="544" y="624" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" letter-spacing="1">화곡</text>
-          <text x="104" y="211" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="28" letter-spacing="0.5">김포공항 방향</text>
-          <text x="848" y="211" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="28" letter-spacing="0.5" text-anchor="end">성산대교 방향</text>
+    <p class="loc-addr">
+      <span id="addrText">서울특별시 강서구 공항대로36길 57</span>
+      <span class="loc-venue">더뉴컨벤션 웨딩홀 5층 제니스홀</span>
+    </p>
+    <button type="button" class="loc-copy" data-copy="서울특별시 강서구 공항대로36길 57" data-src="addrText" aria-label="주소 복사">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+      <span>주소 복사</span>
+    </button>
 
-          <!-- 5호선 발산역 -->
-          <rect class="badge" x="464" y="196" width="112" height="40" rx="10"/>
-          <text x="520" y="224" class="badge-t" font-family="Noto Serif KR, serif" font-weight="500" font-size="23" text-anchor="middle" letter-spacing="2">5호선</text>
-          <rect class="station-bg" x="418" y="242" width="204" height="68" rx="34" stroke-width="2.4"/>
-          <text x="520" y="287" class="t-ink" font-family="Noto Serif KR, serif" font-weight="600" font-size="36" text-anchor="middle" letter-spacing="4">발산역</text>
-
-          <!-- 주변 랜드마크 -->
-          <circle class="d-taupe" cx="628" cy="158" r="8"/>
-          <text x="646" y="169" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30">NC 백화점</text>
-          <circle class="d-taupe" cx="592" cy="352" r="8"/>
-          <text x="610" y="363" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30">다이소</text>
-
-          <!-- 출구 -->
-          <circle class="d-rose" cx="502" cy="350" r="8"/>
-          <text x="484" y="361" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" text-anchor="end">7번 출구</text>
-          <circle class="d-rose" cx="272" cy="320" r="8"/>
-          <text x="254" y="331" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" text-anchor="end">8번 출구</text>
-          <circle class="d-taupe" cx="268" cy="396" r="8"/>
-          <text x="250" y="407" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" text-anchor="end">이대서울병원</text>
-
-          <!-- 도보 경로 -->
-          <path class="walk" d="M502 362 C502 408 446 424 418 460" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
-          <text x="560" y="430" class="t-rose" font-family="Noto Serif KR, serif" font-weight="500" font-size="25">도보 2분</text>
-
-          <!-- 예식장 -->
-          <g>
-            <path class="roof" d="M356 498 L408 462 L460 498 Z"/>
-            <circle cx="408" cy="486" r="6" fill="#fff"/>
-            <rect class="bldg" x="362" y="496" width="92" height="7" rx="2"/>
-            <rect class="bldg" x="376" y="500" width="9" height="34"/>
-            <rect class="bldg" x="396" y="500" width="9" height="34"/>
-            <rect class="bldg" x="416" y="500" width="9" height="34"/>
-            <rect class="bldg" x="436" y="500" width="9" height="34"/>
-            <rect class="bldg" x="354" y="532" width="108" height="8" rx="2"/>
-            <rect class="bldg" x="346" y="543" width="124" height="9" rx="2"/>
-          </g>
-          <text x="408" y="602" class="t-ink" font-family="Noto Serif KR, serif" font-weight="600" font-size="32" text-anchor="middle" letter-spacing="3">더뉴컨벤션</text>
-        </svg>
-      </div>
-
-      <div class="card bus" aria-label="버스 안내">
-        <h3>버스 안내</h3>
-        <ul class="bus-list">
-          <li><span class="k">간선</span><span class="v">601, 605, 642, 652</span></li>
-          <li><span class="k">지선</span><span class="v">6629, 6630, 6632, 6642<br>6643, 6645, 6657</span></li>
-          <li><span class="k">공항</span><span class="v">김포 6000 · 인천 6001, 6003, 6008</span></li>
-          <li><span class="k">일반</span><span class="v">1, 2, 6, 60, 60-3, 66, 69, 88, 631</span></li>
-        </ul>
-      </div>
-
-      <div class="card park" aria-label="주차 안내">
-        <div class="park-hd">
-          <h3>주차 안내</h3>
-          <a class="park-tel" href="tel:1661-3303" aria-label="더뉴컨벤션 대표전화 1661-3303"><span>대표전화</span>1661-3303</a>
-        </div>
-        <ul class="park-list">
-          <li><span class="k">더뉴컨벤션</span><span class="v">지하 1~4층 · <b>2시간 무료</b></span></li>
-          <li><span class="k">이대서울병원</span><span class="v">만차 시 · <b>2시간 무료</b></span></li>
-        </ul>
-        <p class="park-fee">초과 시 기본 30분 3,000원<br>이후 10분당 1,000원 · 두 곳 동일</p>
-        <div class="park-route">
-          <p class="park-route-t"><b>만차 시</b> 이대서울병원 주차장 이용</p>
-          <ol>
-            <li><span class="n">1</span><span><b>C관 J·K·L 구역</b> 주차</span></li>
-            <li><span class="n">2</span><span>C관 엘리베이터 <b>1층</b></span></li>
-            <li><span class="n">3</span><span><b>남문</b> 방향 출구</span></li>
-            <li><span class="n">4</span><span>길 건너 왼쪽 <b>약 50m</b></span></li>
-          </ol>
-          <p class="park-reg"><b>셀프 주차 등록 필수</b><br>1·2·5층 태블릿 PC에서 등록 후 출차</p>
+    <div class="loc-card">
+      <div class="loc-map" id="locMap" role="region" aria-label="더뉴컨벤션 위치 지도">
+        <div class="loc-leaflet" id="leafletMap" aria-label="더뉴컨벤션웨딩 주변 지도"></div>
+        <div class="loc-fallback" id="locFallback" role="img" aria-label="5호선 발산역 7·8번 출구, NC백화점, 다이소, 이대서울병원, 더뉴컨벤션 약도">
+          <svg class="mapsvg" viewBox="0 0 940 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5호선 발산역 7·8번 출구, NC백화점, 다이소, 이대서울병원, 더뉴컨벤션 약도">
+                    <!-- 도로 -->
+                    <g stroke-linecap="round" fill="none">
+                      <g class="rd-edge">
+                        <line x1="40" y1="250" x2="900" y2="250" stroke-width="52"/>
+                        <line x1="520" y1="90" x2="520" y2="580" stroke-width="48"/>
+                        <line x1="290" y1="110" x2="290" y2="560" stroke-width="38"/>
+                        <line x1="290" y1="440" x2="520" y2="440" stroke-width="30"/>
+                      </g>
+                      <g class="rd-fill">
+                        <line x1="40" y1="250" x2="900" y2="250" stroke-width="46"/>
+                        <line x1="520" y1="90" x2="520" y2="580" stroke-width="42"/>
+                        <line x1="290" y1="110" x2="290" y2="560" stroke-width="32"/>
+                        <line x1="290" y1="440" x2="520" y2="440" stroke-width="24"/>
+                      </g>
+                    </g>
+                    <!-- 방향 화살표 -->
+                    <g class="arw" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                      <line x1="520" y1="66" x2="520" y2="30"/><path d="M508 42 L520 28 L532 42"/>
+                      <line x1="520" y1="596" x2="520" y2="626"/><path d="M508 614 L520 628 L532 614"/>
+                      <line x1="96" y1="200" x2="48" y2="200"/><path d="M62 188 L46 200 L62 212"/>
+                      <line x1="856" y1="200" x2="900" y2="200"/><path d="M886 188 L902 200 L886 212"/>
+                    </g>
+                    <text x="544" y="56" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" letter-spacing="1">가양동 방향</text>
+                    <text x="544" y="624" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" letter-spacing="1">화곡</text>
+                    <text x="104" y="211" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="28" letter-spacing="0.5">김포공항 방향</text>
+                    <text x="848" y="211" class="t-ink" font-family="Noto Serif KR, serif" font-weight="500" font-size="28" letter-spacing="0.5" text-anchor="end">성산대교 방향</text>
+          
+                    <!-- 5호선 발산역 -->
+                    <rect class="badge" x="464" y="196" width="112" height="40" rx="10"/>
+                    <text x="520" y="224" class="badge-t" font-family="Noto Serif KR, serif" font-weight="500" font-size="23" text-anchor="middle" letter-spacing="2">5호선</text>
+                    <rect class="station-bg" x="418" y="242" width="204" height="68" rx="34" stroke-width="2.4"/>
+                    <text x="520" y="287" class="t-ink" font-family="Noto Serif KR, serif" font-weight="600" font-size="36" text-anchor="middle" letter-spacing="4">발산역</text>
+          
+                    <!-- 주변 랜드마크 -->
+                    <circle class="d-taupe" cx="628" cy="158" r="8"/>
+                    <text x="646" y="169" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30">NC 백화점</text>
+                    <circle class="d-taupe" cx="592" cy="352" r="8"/>
+                    <text x="610" y="363" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30">다이소</text>
+          
+                    <!-- 출구 -->
+                    <circle class="d-rose" cx="502" cy="350" r="8"/>
+                    <text x="484" y="361" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" text-anchor="end">7번 출구</text>
+                    <circle class="d-rose" cx="272" cy="320" r="8"/>
+                    <text x="254" y="331" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" text-anchor="end">8번 출구</text>
+                    <circle class="d-taupe" cx="268" cy="396" r="8"/>
+                    <text x="250" y="407" class="t-ink2" font-family="Noto Serif KR, serif" font-weight="500" font-size="30" text-anchor="end">이대서울병원</text>
+          
+                    <!-- 도보 경로 -->
+                    <path class="walk" d="M502 362 C502 408 446 424 418 460" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+                    <text x="560" y="430" class="t-rose" font-family="Noto Serif KR, serif" font-weight="500" font-size="25">도보 2분</text>
+          
+                    <!-- 예식장 -->
+                    <g>
+                      <path class="roof" d="M356 498 L408 462 L460 498 Z"/>
+                      <circle cx="408" cy="486" r="6" fill="#fff"/>
+                      <rect class="bldg" x="362" y="496" width="92" height="7" rx="2"/>
+                      <rect class="bldg" x="376" y="500" width="9" height="34"/>
+                      <rect class="bldg" x="396" y="500" width="9" height="34"/>
+                      <rect class="bldg" x="416" y="500" width="9" height="34"/>
+                      <rect class="bldg" x="436" y="500" width="9" height="34"/>
+                      <rect class="bldg" x="354" y="532" width="108" height="8" rx="2"/>
+                      <rect class="bldg" x="346" y="543" width="124" height="9" rx="2"/>
+                    </g>
+                    <text x="408" y="602" class="t-ink" font-family="Noto Serif KR, serif" font-weight="600" font-size="32" text-anchor="middle" letter-spacing="3">더뉴컨벤션</text>
+                  </svg>
         </div>
       </div>
-      <p class="meal"><span class="k">식사 안내</span><span class="ph">[식사 안내 입력]</span></p>
+      <nav class="loc-nav" aria-label="지도 앱으로 길찾기">
+        <a href="https://map.naver.com/p/search/%EB%8D%94%EB%89%B4%EC%BB%A8%EB%B2%A4%EC%85%98" target="_blank" rel="noopener" aria-label="네이버지도로 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3.1-7 7 0 5.1 7 12 7 12s7-6.9 7-12c0-3.9-3.1-7-7-7z" fill="#03C75A"/><path d="M9.1 14.3V9.5h1.8l2.1 3.2V9.5h1.9v4.8H13l-2.1-3.2v3.2z" fill="#fff"/></svg>
+          네이버지도
+        </a>
+        <a href="tmap://search?name=%EB%8D%94%EB%89%B4%EC%BB%A8%EB%B2%A4%EC%85%98" id="tmapBtn" data-web="https://www.tmap.co.kr/" aria-label="티맵으로 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 5.6h12.2v3.3h-4.3V19H7.9V8.9H3.6z" fill="#1B64DA"/><circle cx="18.4" cy="8.2" r="2.5" fill="#F04452"/></svg>
+          티맵
+        </a>
+        <a href="https://map.kakao.com/?q=%EB%8D%94%EB%89%B4%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%A0%9C%EB%8B%88%EC%8A%A4%ED%99%80" target="_blank" rel="noopener" aria-label="카카오맵으로 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#FEE500"/><path d="M12 6.2l4.9 11-4.9-2.6-4.9 2.6z" fill="#371D1E"/></svg>
+          카카오내비
+        </a>
+      </nav>
+    </div>
 
-      <div class="btnrow">
-        <a class="btn primary" href="https://map.naver.com/p/search/%EB%8D%94%EB%89%B4%EC%BB%A8%EB%B2%A4%EC%85%98" target="_blank" rel="noopener">네이버지도</a>
-        <a class="btn" href="https://map.kakao.com/?q=%EB%8D%94%EB%89%B4%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%A0%9C%EB%8B%88%EC%8A%A4%ED%99%80" target="_blank" rel="noopener">카카오맵</a>
+    <div class="loc-info">
+      <div class="loc-block">
+        <div class="loc-head"><span class="loc-ic" aria-hidden="true">P</span><h3>주차안내</h3></div>
+        <div class="loc-body">
+          <p><b>더뉴컨벤션 지하 1~4층 · 2시간 무료</b><small>초과 시 기본 30분 3,000원 · 이후 10분당 1,000원</small></p>
+          <p>1·2·5층 태블릿 PC에서 <b>셀프 주차등록</b>을 꼭 해주세요.</p>
+          <p><b>만차 시 이대서울병원</b> 동일 요금 이용<small>C관 J·K·L구역 주차 → 엘리베이터 1층 남문 출구 → 길 건너 왼쪽 약 50m</small></p>
+          <p>대표전화 <a href="tel:1661-3303">1661-3303</a></p>
+        </div>
+      </div>
+
+      <div class="loc-block">
+        <div class="loc-head">
+          <span class="loc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></span>
+          <h3>지하철</h3>
+        </div>
+        <div class="loc-body">
+          <p><b>5호선 발산역 7번 출구</b>에서 도보 2분</p>
+          <p><small>출구에서 더뉴컨벤션 단독건물까지 도보 약 2분</small></p>
+        </div>
+      </div>
+
+      <div class="loc-block">
+        <div class="loc-head">
+          <span class="loc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13.5" rx="3"/><path d="M4 11h16"/><path d="M8 17.5V20M16 17.5V20"/><path d="M8 14.3h.01M16 14.3h.01"/></svg></span>
+          <h3>버스</h3>
+        </div>
+        <div class="loc-body">
+          <ul class="loc-bus">
+            <li><span class="k">간선</span><span class="sel">601, 605, 642, 652</span></li>
+            <li><span class="k">지선</span><span class="sel">6629, 6630, 6632, 6642, 6643, 6645, 6657</span></li>
+            <li><span class="k">공항</span><span class="sel">김포 6000 · 인천 6001, 6003, 6008</span></li>
+            <li><span class="k">일반</span><span class="sel">1, 2, 6, 60, 60-3, 66, 69, 88, 631</span></li>
+          </ul>
+        </div>
       </div>
     </div>
+
+    <p class="meal"><span class="k">식사 안내</span><span class="ph">[식사 안내 입력]</span></p>
+  </section>
+
+  <!-- ================= RSVP ================= -->
+  <section class="sec rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+    <p class="kicker">RSVP</p>
+    <h2 class="sec-title" id="rsvpTitle">참석 의사 전달</h2>
+    <p class="rsvp-lead">축하의 마음으로 참석해 주시는 분들께<br>미리 감사 말씀을 드립니다.</p>
+    <button type="button" class="rsvp-btn" id="rsvpOpen" aria-haspopup="dialog" aria-controls="rsvpModal">
+      참석 여부 전달하기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6.5L18.5 12 13 17.5"/></svg>
+    </button>
   </section>
 
   <!-- ================= GIFT ================= -->
@@ -680,8 +820,79 @@ img{
   </footer>
 </main>
 
+<!-- ================= RSVP MODAL ================= -->
+<div class="rsvp-modal" id="rsvpModal" aria-hidden="true">
+  <div class="rsvp-dialog" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle">
+    <button type="button" class="rsvp-x" id="rsvpClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+    </button>
+    <p class="kicker">RSVP</p>
+    <h2 class="rsvp-m-title" id="rsvpModalTitle">참석 의사 전달</h2>
+    <div class="rsvp-rule" aria-hidden="true"></div>
+
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <fieldset class="rf-group" data-group="side">
+        <legend class="rf-label">어느 측 하객이신가요? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="rf-pills">
+          <button type="button" class="rf-pill" data-value="신랑측" aria-pressed="false">신랑측</button>
+          <button type="button" class="rf-pill" data-value="신부측" aria-pressed="false">신부측</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rf-group" data-group="attend">
+        <legend class="rf-label">참석 여부 <span class="req" aria-hidden="true">*</span></legend>
+        <div class="rf-pills">
+          <button type="button" class="rf-pill" data-value="참석" aria-pressed="false">참석</button>
+          <button type="button" class="rf-pill" data-value="불참" aria-pressed="false">불참</button>
+        </div>
+      </fieldset>
+
+      <div class="rf-group" data-group="name">
+        <label class="rf-label" for="rsvpName">성함 <span class="req" aria-hidden="true">*</span></label>
+        <input class="rf-input" id="rsvpName" type="text" maxlength="30" autocomplete="name" placeholder="성함을 입력해 주세요">
+      </div>
+
+      <fieldset class="rf-group" data-group="count">
+        <legend class="rf-label">동행 인원 <span class="opt">본인 포함 · 선택</span></legend>
+        <div class="rf-pills">
+          <button type="button" class="rf-pill" data-value="1명" aria-pressed="false">1명</button>
+          <button type="button" class="rf-pill" data-value="2명" aria-pressed="false">2명</button>
+          <button type="button" class="rf-pill" data-value="3명" aria-pressed="false">3명</button>
+          <button type="button" class="rf-pill" data-value="4명 이상" aria-pressed="false">4명 이상</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rf-group" data-group="meal">
+        <legend class="rf-label">식사 여부 <span class="opt">선택</span></legend>
+        <div class="rf-pills">
+          <button type="button" class="rf-pill" data-value="예정" aria-pressed="false">예정</button>
+          <button type="button" class="rf-pill" data-value="안 함" aria-pressed="false">안 함</button>
+          <button type="button" class="rf-pill" data-value="미정" aria-pressed="false">미정</button>
+        </div>
+      </fieldset>
+
+      <div class="rf-group" data-group="msg">
+        <label class="rf-label" for="rsvpMsg">전할 말씀 <span class="opt">선택</span></label>
+        <textarea class="rf-area" id="rsvpMsg" rows="2" maxlength="500" placeholder="축하의 한마디를 남겨 주세요"></textarea>
+      </div>
+
+      <p class="rf-err" id="rsvpErr" role="alert" aria-live="polite"></p>
+      <button type="submit" class="rf-submit" id="rsvpSubmit">전달하기</button>
+    </form>
+
+    <div class="rsvp-done" id="rsvpDone" aria-live="polite">
+      <div class="ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <p>소중한 마음 감사합니다.<br>참석 의사가 전달되었습니다.</p>
+      <button type="button" class="rf-submit" id="rsvpDoneClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (function(){
   'use strict';
@@ -890,6 +1101,204 @@ img{
       e.preventDefault();
       try{ heroEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }); }
       catch(err){ heroEl.scrollIntoView(true); }
+    });
+  }
+
+  /* ---------- location map (Leaflet + OpenStreetMap tiles, vector fallback) ---------- */
+  var locMap = document.getElementById('locMap');
+  if(locMap){
+    var locFallback = function(){
+      try{ locMap.classList.remove('is-live'); }catch(e){}
+    };
+    if(window.L){
+      try{
+        var lmap = L.map('leafletMap', {
+          center: [37.55636, 126.83694],
+          zoom: 17,
+          minZoom: 15,
+          maxZoom: 19,
+          zoomControl: false,
+          scrollWheelZoom: false,
+          attributionControl: true
+        });
+        var tileOk = 0, tileErr = 0, fellBack = false;
+        if(lmap.attributionControl) lmap.attributionControl.setPrefix(false);
+        var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+        });
+        tiles.on('tileload', function(){ tileOk++; });
+        tiles.on('tileerror', function(){
+          tileErr++;
+          if(!fellBack && tileOk === 0 && tileErr >= 4){
+            fellBack = true;
+            try{ lmap.remove(); }catch(e){}
+            locFallback();
+          }
+        });
+        tiles.addTo(lmap);
+        var pinIcon = L.divIcon({
+          className: 'loc-pin',
+          html: '<svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 2C8.6 2 2 8.5 2 16.7 2 27 17 42 17 42s15-15 15-25.3C32 8.5 25.4 2 17 2z" fill="#B08D57" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="16.7" r="5.4" fill="#fff"/></svg>',
+          iconSize: [34, 44],
+          iconAnchor: [17, 42]
+        });
+        L.marker([37.55636, 126.83694], { icon: pinIcon, keyboard: false, title: '더뉴컨벤션' }).addTo(lmap);
+        /* leaflet.css check: the map pane must be absolutely positioned, or tiles stack wrong */
+        var pane = document.querySelector('#leafletMap .leaflet-map-pane');
+        var paneOk = !!(pane && getComputedStyle(pane).position === 'absolute');
+        if(paneOk){
+          locMap.classList.add('is-live');
+          lmap.invalidateSize();
+          setTimeout(function(){ if(!fellBack && tileOk === 0) locFallback(); }, 7000);
+        } else {
+          fellBack = true;
+          try{ lmap.remove(); }catch(e){}
+        }
+      }catch(e){
+        locFallback();
+      }
+    }
+  }
+
+  /* ---------- tmap deep link with web fallback ---------- */
+  var tmapBtn = document.getElementById('tmapBtn');
+  if(tmapBtn){
+    tmapBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      var web = tmapBtn.getAttribute('data-web') || 'https://www.tmap.co.kr/';
+      var t = setTimeout(function(){
+        if(!document.hidden) window.location.href = web;
+      }, 1600);
+      document.addEventListener('visibilitychange', function onHide(){
+        if(document.hidden){ clearTimeout(t); document.removeEventListener('visibilitychange', onHide); }
+      });
+      try{ window.location.href = tmapBtn.getAttribute('href'); }catch(err){}
+    });
+  }
+
+  /* ---------- RSVP modal (submits straight to the Google Form) ---------- */
+  var RSVP_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeufZ1Byr8wDRgQAQyUxZcnhHfMBTDZpyVdkxXD6k4INqE8Kg/formResponse';
+  var RSVP_ENTRY = {
+    side: 'entry.1311170230',     /* 어느 측 하객이신가요? (신랑측 / 신부측) */
+    attend: 'entry.39826912',     /* 참석 여부 (참석 / 불참) */
+    name: 'entry.1354068946',     /* 성함 */
+    count: 'entry.27874913',      /* 동행 인원 (본인 포함 총 인원) (1명 / 2명 / 3명 / 4명 이상) */
+    meal: 'entry.777143518',      /* 식사 여부 (예정 / 안 함 / 미정) */
+    msg: 'entry.1415864778'       /* 신랑·신부에게 전할 말씀 */
+  };
+  var rsvpModal = document.getElementById('rsvpModal');
+  if(rsvpModal){
+    var rsvpOpen = document.getElementById('rsvpOpen');
+    var rsvpForm = document.getElementById('rsvpForm');
+    var rsvpDone = document.getElementById('rsvpDone');
+    var rsvpErr = document.getElementById('rsvpErr');
+    var rsvpSubmit = document.getElementById('rsvpSubmit');
+    var rsvpName = document.getElementById('rsvpName');
+    var rsvpMsg = document.getElementById('rsvpMsg');
+    var rsvpState = { side:'', attend:'', count:'', meal:'' };
+    var rsvpLastFocus = null;
+
+    function openRsvp(){
+      rsvpLastFocus = document.activeElement;
+      rsvpModal.classList.add('open');
+      rsvpModal.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('rsvp-lock');
+      setTimeout(function(){
+        try{ rsvpName.focus({ preventScroll:true }); }catch(e){}
+      }, 260);
+    }
+    function closeRsvp(){
+      rsvpModal.classList.remove('open');
+      rsvpModal.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('rsvp-lock');
+      if(rsvpLastFocus && rsvpLastFocus.focus){
+        try{ rsvpLastFocus.focus({ preventScroll:true }); }catch(e){}
+      }
+    }
+    function resetRsvp(){
+      rsvpState = { side:'', attend:'', count:'', meal:'' };
+      rsvpForm.reset();
+      Array.prototype.forEach.call(rsvpForm.querySelectorAll('.rf-pill.on'), function(b){
+        b.classList.remove('on'); b.setAttribute('aria-pressed', 'false');
+      });
+      Array.prototype.forEach.call(rsvpForm.querySelectorAll('.rf-group.invalid'), function(g){
+        g.classList.remove('invalid');
+      });
+      rsvpErr.textContent = '';
+      rsvpForm.classList.remove('hide');
+      rsvpDone.classList.remove('show');
+      rsvpSubmit.disabled = false;
+      rsvpSubmit.textContent = '전달하기';
+    }
+
+    if(rsvpOpen) rsvpOpen.addEventListener('click', openRsvp);
+    document.getElementById('rsvpClose').addEventListener('click', closeRsvp);
+    document.getElementById('rsvpDoneClose').addEventListener('click', function(){ closeRsvp(); resetRsvp(); });
+    rsvpModal.addEventListener('click', function(e){ if(e.target === rsvpModal) closeRsvp(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && rsvpModal.classList.contains('open')) closeRsvp();
+    });
+
+    rsvpForm.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.rf-pill') : null;
+      if(!b) return;
+      var group = b.closest('.rf-group');
+      var key = group.getAttribute('data-group');
+      Array.prototype.forEach.call(group.querySelectorAll('.rf-pill'), function(x){
+        x.classList.remove('on'); x.setAttribute('aria-pressed', 'false');
+      });
+      b.classList.add('on');
+      b.setAttribute('aria-pressed', 'true');
+      rsvpState[key] = b.getAttribute('data-value');
+      group.classList.remove('invalid');
+      rsvpErr.textContent = '';
+    });
+    rsvpName.addEventListener('input', function(){
+      rsvpName.closest('.rf-group').classList.remove('invalid');
+      rsvpErr.textContent = '';
+    });
+
+    rsvpForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = rsvpName.value.trim();
+      var miss = [];
+      if(!rsvpState.side) miss.push(rsvpForm.querySelector('[data-group="side"]'));
+      if(!rsvpState.attend) miss.push(rsvpForm.querySelector('[data-group="attend"]'));
+      if(!name) miss.push(rsvpForm.querySelector('[data-group="name"]'));
+      Array.prototype.forEach.call(rsvpForm.querySelectorAll('.rf-group.invalid'), function(g){ g.classList.remove('invalid'); });
+      if(miss.length){
+        miss.forEach(function(g){ g.classList.add('invalid'); });
+        rsvpErr.textContent = '꼭 필요한 항목을 모두 선택·입력해 주세요.';
+        
+        if(miss[0].getAttribute('data-group') === 'name'){ try{ rsvpName.focus({ preventScroll:true }); }catch(err){} }
+        try{ miss[0].scrollIntoView({ block:'nearest' }); }catch(err){}
+        return;
+      }
+      var body = new URLSearchParams();
+      body.append(RSVP_ENTRY.side, rsvpState.side);
+      body.append(RSVP_ENTRY.attend, rsvpState.attend);
+      body.append(RSVP_ENTRY.name, name);
+      if(rsvpState.count) body.append(RSVP_ENTRY.count, rsvpState.count);
+      if(rsvpState.meal) body.append(RSVP_ENTRY.meal, rsvpState.meal);
+      var msg = rsvpMsg.value.trim();
+      if(msg) body.append(RSVP_ENTRY.msg, msg);
+      rsvpSubmit.disabled = true;
+      rsvpSubmit.textContent = '전달 중…';
+      rsvpErr.textContent = '';
+      fetch(RSVP_ACTION, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: body.toString()
+      }).then(function(){
+        rsvpForm.classList.add('hide');
+        rsvpDone.classList.add('show');
+      }).catch(function(){
+        rsvpSubmit.disabled = false;
+        rsvpSubmit.textContent = '전달하기';
+        rsvpErr.textContent = '전달에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+      });
     });
   }
 
