@@ -348,19 +348,13 @@ img{
 .bus-list .k{ flex:0 0 42px; font-family:'Hahmlet', serif; font-weight:600; font-size:12px; letter-spacing:.04em; color:var(--ink); }
 .bus-list .v{ flex:1 1 auto; font-family:'Hahmlet', serif; font-size:12.5px; line-height:1.5; color:var(--ink-2); -webkit-user-select:text; user-select:text; }
 
-/* gift accordion */
+/* gift (always open) */
 .gift-sec{ padding-bottom:8px; }
-.acc{ margin-top:0; }
-.acc-head{
-  position:relative; width:100%; min-height:56px; padding:14px 0 12px; display:flex; align-items:center; justify-content:center; gap:10px;
-  background:none; border:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); cursor:pointer; color:var(--ink);
+.acc-title{
+  margin:0; padding:15px 0 14px; text-align:center;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  font-family:'Hahmlet', serif; font-weight:600; font-size:20px; line-height:1.4; letter-spacing:.3em; text-indent:.3em; color:var(--ink);
 }
-.acc-title{ font-family:'Hahmlet', serif; font-weight:600; font-size:20px; letter-spacing:.3em; text-indent:.3em; color:var(--ink); }
-.acc-head .chev{ position:absolute; right:4px; top:50%; margin-top:-8px; width:16px; height:16px; transition:transform .35s ease; color:var(--muted); }
-.acc.open .acc-head .chev{ transform:rotate(180deg); }
-.acc-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s ease; }
-.acc.open .acc-panel{ grid-template-rows:1fr; }
-.acc-inner{ overflow:hidden; }
 .acc-rows{ padding:8px 0 4px; }
 .acc-row{
   display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left;
@@ -625,34 +619,25 @@ img{
   </section>
 
   <!-- ================= GIFT ================= -->
-  <section class="sec gift-sec" id="gift">
-    <div class="acc" id="acc">
-      <button type="button" class="acc-head" id="accHead" aria-expanded="false" aria-controls="accPanel">
-        <span class="acc-title">마음 전하실 곳</span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="acc-panel" id="accPanel">
-        <div class="acc-inner">
-          <div class="acc-rows">
-            <div class="acc-row">
-              <div>
-                <div class="who">신랑 <b>장현종</b></div>
-                <div class="acct" id="acctGroom">[예시 · 추후 입력]</div>
-              </div>
-              <button type="button" class="copybtn" data-copy="[예시 · 추후 입력]" data-src="acctGroom" aria-label="신랑 측 계좌번호 복사">복사</button>
-            </div>
-            <div class="acc-row">
-              <div>
-                <div class="who">신부 <b>한아름</b></div>
-                <div class="acct" id="acctBride">[예시 · 추후 입력]</div>
-              </div>
-              <button type="button" class="copybtn" data-copy="[예시 · 추후 입력]" data-src="acctBride" aria-label="신부 측 계좌번호 복사">복사</button>
-            </div>
-          </div>
-          <p class="acc-note">계좌번호는 추후 입력될 예정입니다.</p>
+  <section class="sec gift-sec" id="gift" aria-labelledby="giftTitle">
+    <h2 class="acc-title" id="giftTitle">마음 전하실 곳</h2>
+    <div class="acc-rows">
+      <div class="acc-row">
+        <div>
+          <div class="who">신랑 <b>장현종</b></div>
+          <div class="acct" id="acctGroom">[예시 · 추후 입력]</div>
         </div>
+        <button type="button" class="copybtn" data-copy="[예시 · 추후 입력]" data-src="acctGroom" aria-label="신랑 측 계좌번호 복사">복사</button>
+      </div>
+      <div class="acc-row">
+        <div>
+          <div class="who">신부 <b>한아름</b></div>
+          <div class="acct" id="acctBride">[예시 · 추후 입력]</div>
+        </div>
+        <button type="button" class="copybtn" data-copy="[예시 · 추후 입력]" data-src="acctBride" aria-label="신부 측 계좌번호 복사">복사</button>
       </div>
     </div>
+    <p class="acc-note">계좌번호는 추후 입력될 예정입니다.</p>
   </section>
 
   <!-- ================= FOOTER ================= -->
@@ -680,14 +665,6 @@ img{
   }
   updateDday();
   setInterval(updateDday, 60000);
-
-  /* ---------- accordion ---------- */
-  var acc = document.getElementById('acc');
-  var accHead = document.getElementById('accHead');
-  accHead.addEventListener('click', function(){
-    var open = acc.classList.toggle('open');
-    accHead.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
 
   /* ---------- copy + toast ---------- */
   var toastEl = document.getElementById('toast');
