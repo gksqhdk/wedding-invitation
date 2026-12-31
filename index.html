@@ -803,7 +803,37 @@ img{
       try{ introVideo.pause(); }catch(e){}
     }
 
+    /* the guest's own sound button always wins over the first-touch unmute */
+    var userToggled = false;
+    var firstGestureDone = false;
+    function isSoundControl(node){
+      try{ return !!(node && node.closest && node.closest('#introSound')); }catch(e){ return false; }
+    }
+    function disarmFirstGesture(){
+      document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('touchend', onFirstGesture, true);
+      document.removeEventListener('click', onFirstGesture, true);
+    }
+    /* the first touch or click anywhere turns the opening sound on — once */
+    function onFirstGesture(e){
+      if(firstGestureDone || userToggled) return;
+      if(isSoundControl(e.target)) return;   /* the sound button runs its own toggle */
+      firstGestureDone = true;
+      disarmFirstGesture();
+      if(reduceMotion) return;
+      introVideo.muted = false;
+      syncSound();
+      playIntro();
+    }
+    if(!reduceMotion){
+      document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('touchend', onFirstGesture, true);
+      document.addEventListener('click', onFirstGesture, true);
+    }
+
     introSound.addEventListener('click', function(){
+      userToggled = true;
+      disarmFirstGesture();
       introVideo.muted = !introVideo.muted;
       if(!introVideo.muted && introVideo.paused) playIntro();
       syncSound();
@@ -812,7 +842,7 @@ img{
       try{ introVideo.currentTime = 0; }catch(e){}
       playIntro();
     });
-    /* if the first autoplay was blocked, the first touch starts it */
+    /* if the first autoplay was blocked, the first touch also starts the film */
     function kickIntro(){
       if(introVideo.paused && !reduceMotion) playIntro();
       document.removeEventListener('touchstart', kickIntro);
@@ -821,14 +851,14 @@ img{
     document.addEventListener('touchstart', kickIntro, { passive:true });
     document.addEventListener('click', kickIntro);
 
-    /* play only while the opening is on screen */
+    /* while sound is off, play only while the opening is on screen; once sound is on, keep looping everywhere */
     if('IntersectionObserver' in window){
       var vio = new IntersectionObserver(function(entries){
         entries.forEach(function(en){
           if(en.isIntersecting && en.intersectionRatio > 0.12){
             if(introVideo.paused && !reduceMotion) playIntro();
           } else if(en.intersectionRatio < 0.03){
-            if(!introVideo.paused){ try{ introVideo.pause(); }catch(e){} }
+            if(introVideo.muted && !introVideo.paused){ try{ introVideo.pause(); }catch(e){} }
           }
         });
       }, { threshold:[0, 0.03, 0.12, 0.5] });
