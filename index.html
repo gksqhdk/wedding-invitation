@@ -768,14 +768,14 @@ img{
       if(window.Blob && window.URL && URL.createObjectURL){
         introVideo.src = URL.createObjectURL(b64ToBlob(b64, 'video/mp4'));
         introVideo.load();
-        if(!reduceMotion) playIntro();
+        playIntro();
         return;
       }
     }catch(e){}
     try{
       introVideo.src = 'data:video/mp4;base64,' + b64;
       introVideo.load();
-      if(!reduceMotion) playIntro();
+      playIntro();
     }catch(e){}
   }
   function attachBgmSource(){
@@ -837,13 +837,26 @@ img{
       try{
         introVideo.src = 'data:video/mp4;base64,' + b64;
         introVideo.load();
-        if(!reduceMotion) playIntro();
+        playIntro();
       }catch(e){}
     });
 
-    if(reduceMotion){
-      introVideo.removeAttribute('autoplay');
-      try{ introVideo.pause(); }catch(e){}
+    /* the opening film always plays, even when the OS asks for reduced motion:
+       the guest opens the invitation to watch it (only CSS motion is turned off) */
+    introVideo.autoplay = true;
+    introVideo.loop = true;
+    introVideo.muted = true;
+    introVideo.setAttribute('playsinline', '');
+    introVideo.setAttribute('autoplay', '');
+    introVideo.setAttribute('loop', '');
+    playIntro();
+    function introOnScreen(){
+      try{
+        if(!intro) return true;
+        var r = intro.getBoundingClientRect();
+        var h = window.innerHeight || document.documentElement.clientHeight || 0;
+        return r.height > 0 && r.bottom > 0 && r.top < h;
+      }catch(e){ return true; }
     }
 
     if(bgm){
@@ -881,6 +894,8 @@ img{
       firstGestureDone = true;
       disarmFirstGesture();
       startBgm();
+      /* if autoplay was blocked, the first touch or click also starts the film */
+      if(introVideo.paused && introOnScreen()) playIntro();
     }
     document.addEventListener('pointerdown', onFirstGesture, true);
     document.addEventListener('touchend', onFirstGesture, true);
@@ -897,7 +912,7 @@ img{
     });
     /* if the first autoplay was blocked, the first touch also starts the film */
     function kickIntro(){
-      if(introVideo.paused && !reduceMotion) playIntro();
+      if(introVideo.paused && introOnScreen()) playIntro();
       document.removeEventListener('touchstart', kickIntro);
       document.removeEventListener('click', kickIntro);
     }
@@ -909,7 +924,7 @@ img{
       var vio = new IntersectionObserver(function(entries){
         entries.forEach(function(en){
           if(en.isIntersecting && en.intersectionRatio > 0.12){
-            if(introVideo.paused && !reduceMotion) playIntro();
+            if(introVideo.paused) playIntro();
           } else if(en.intersectionRatio < 0.03){
             if(!introVideo.paused){ try{ introVideo.pause(); }catch(e){} }
           }
