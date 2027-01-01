@@ -31,7 +31,7 @@
   Modern editorial invitation — a clean white page, champagne gold accents,
   charcoal serif type, generous air. Same story as the original invitation,
   laid out after the NiftyHands style.
-  Photos are shown big and whole — swipe cards,
+  The two solo portraits are shown whole —
   never enlarged, never opened in a popup.
 */
 
@@ -247,34 +247,6 @@ img{
   background:var(--gold-tx); color:#fff; font-weight:600; font-size:16px; line-height:1;
   box-shadow:0 5px 12px rgba(154,122,69,.3);
 }
-
-/* ---------- gallery: big swipe cards ---------- */
-.car{
-  margin:28px calc(var(--pad) * -1) 0; padding:6px 18px 14px;
-  display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory; scroll-padding-left:18px;
-  -webkit-overflow-scrolling:touch; scrollbar-width:none;
-}
-.car::-webkit-scrollbar{ display:none; }
-.slide{
-  flex:0 0 76%; max-width:300px; margin:0; aspect-ratio:3 / 4; overflow:hidden; border-radius:18px;
-  background:var(--paper); scroll-snap-align:start;
-  box-shadow:0 14px 34px rgba(43,39,36,.14), 0 0 0 1px rgba(43,39,36,.04);
-  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
-}
-.slide img{ width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
-
-.car-nav{ margin-top:10px; display:flex; align-items:center; justify-content:center; gap:20px; }
-.car-btn{
-  width:42px; height:42px; padding:0; display:inline-flex; align-items:center; justify-content:center;
-  border:1px solid var(--line-strong); border-radius:50%; background:#fff; color:var(--ink); cursor:pointer;
-  transition:transform .15s ease, border-color .2s ease, opacity .2s ease;
-}
-.car-btn:active{ transform:scale(.94); border-color:var(--gold); }
-.car-btn:disabled{ opacity:.28; }
-.car-btn svg{ width:17px; height:17px; }
-.car-count{ font-family:'Cormorant Garamond', serif; font-size:15px; letter-spacing:.14em; color:var(--muted); font-variant-numeric:lining-nums; }
-.car-count b{ color:var(--ink); font-weight:600; }
 
 /* ---------- directions (NiftyHands style) ---------- */
 .loc-addr{
@@ -605,32 +577,6 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
         <tr><td class="sun">23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td class="sat">29</td></tr>
         <tr><td class="sun">30</td><td>31</td><td></td><td></td><td></td><td></td><td></td></tr>
       </table>
-    </div>
-  </section>
-
-  <!-- ================= GALLERY ================= -->
-  <section class="sec" id="gallery-sec">
-    <p class="kicker">GALLERY</p>
-    <h2 class="sec-title">갤러리</h2>
-
-    <div class="car" id="carousel" tabindex="0" aria-label="웨딩사진 8장 스와이프 갤러리">
-      <figure class="slide"><img src="../assets/wed-01.jpg" alt="초원에서 면사포를 쓴 신부의 이마에 입을 맞추는 신랑" draggable="false" decoding="async"></figure>
-      <figure class="slide"><img src="../assets/wed-02.jpg" alt="노을 진 바다 앞에 나란히 서 있는 신랑 신부" draggable="false" decoding="async"></figure>
-      <figure class="slide"><img src="../assets/wed-03.jpg" alt="푸른 잔디 위에서 신부를 들어 올린 신랑" draggable="false" decoding="async"></figure>
-      <figure class="slide"><img src="../assets/wed-04.jpg" alt="노을 진 바다를 등지고 부케를 던지는 신부와 신랑" draggable="false" decoding="async"></figure>
-      <figure class="slide"><img src="../assets/wed-05.jpg" alt="풍력발전기와 오픈카 앞에서 선글라스를 쓴 신랑 신부" draggable="false" decoding="async"></figure>
-      <figure class="slide"><img src="../assets/wed-06.jpg" alt="순백 스튜디오에서 나란히 선 신랑 신부" draggable="false" decoding="async"></figure>
-      <figure class="slide"><img src="../assets/wed-07.jpg" alt="꽃으로 가득한 소파에 기대어 앉은 신부" draggable="false" decoding="async"></figure>
-      <figure class="slide"><img src="../assets/wed-08.jpg" alt="스튜디오 의자에 앉아 있는 신랑" draggable="false" decoding="async"></figure>
-    </div>
-    <div class="car-nav">
-      <button type="button" class="car-btn" id="carPrev" aria-label="이전 사진">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
-      </button>
-      <span class="car-count" aria-live="polite"><b id="carCur">1</b> / 8</span>
-      <button type="button" class="car-btn" id="carNext" aria-label="다음 사진">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
-      </button>
     </div>
   </section>
 
@@ -1300,58 +1246,12 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
     });
   }
 
-  /* ---------- gallery carousel (big swipe cards) ---------- */
-  var car = document.getElementById('carousel');
-  if(car){
-    var slides = car.querySelectorAll('.slide');
-    var total = slides.length;
-    var curEl = document.getElementById('carCur');
-    var prevBtn = document.getElementById('carPrev');
-    var nextBtn = document.getElementById('carNext');
-    function stepSize(){
-      if(slides.length > 1) return slides[1].offsetLeft - slides[0].offsetLeft;
-      return slides[0] ? slides[0].offsetWidth : 1;
-    }
-    function currentIndex(){
-      var step = stepSize() || 1;
-      var i = Math.round(car.scrollLeft / step);
-      return Math.max(0, Math.min(total - 1, i));
-    }
-    function syncCar(){
-      var i = currentIndex();
-      curEl.textContent = String(i + 1);
-      if(prevBtn) prevBtn.disabled = (i === 0);
-      if(nextBtn) nextBtn.disabled = (i === total - 1);
-    }
-    var carRaf = null;
-    car.addEventListener('scroll', function(){
-      if(carRaf) return;
-      carRaf = requestAnimationFrame(function(){ carRaf = null; syncCar(); });
-    }, { passive:true });
-    function goSlide(dir){
-      var step = stepSize();
-      var i = currentIndex() + dir;
-      i = Math.max(0, Math.min(total - 1, i));
-      var left = i * step;
-      try{ car.scrollTo({ left: left, behavior: reduceMotion ? 'auto' : 'smooth' }); }
-      catch(e){ car.scrollLeft = left; }
-    }
-    if(prevBtn) prevBtn.addEventListener('click', function(){ goSlide(-1); });
-    if(nextBtn) nextBtn.addEventListener('click', function(){ goSlide(1); });
-    car.addEventListener('keydown', function(e){
-      if(e.key === 'ArrowLeft'){ e.preventDefault(); goSlide(-1); }
-      else if(e.key === 'ArrowRight'){ e.preventDefault(); goSlide(1); }
-    });
-    window.addEventListener('resize', function(){ syncCar(); });
-    syncCar();
-  }
-
   /* ---------- no zoom, no popup, no long-press save on the photos ---------- */
   function block(e){ if(e && e.cancelable !== false){ try{ e.preventDefault(); }catch(err){} } }
-  function onGallery(node){
+  function onPhoto(node){
     if(!node) return false;
     if(node === document || node === window) return false;
-    try{ return !!(node.closest && node.closest('.car, .slide, .duo, .duo-img')); }catch(err){ return false; }
+    try{ return !!(node.closest && node.closest('.duo, .duo-img')); }catch(err){ return false; }
   }
 
   /* iOS Safari / WKWebView pinch gesture events */
@@ -1370,15 +1270,15 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
 
   /* double tap / double click on a photo must not zoom or open anything */
   document.addEventListener('dblclick', function(e){
-    if(onGallery(e.target) || e.target === document.documentElement) block(e);
+    if(onPhoto(e.target) || e.target === document.documentElement) block(e);
   }, { passive:false });
 
-  /* long-press context menu and image save on the gallery */
+  /* long-press context menu and image save on the photos */
   document.addEventListener('contextmenu', function(e){
-    if(onGallery(e.target) || (e.target && e.target.tagName === 'IMG')) block(e);
+    if(onPhoto(e.target) || (e.target && e.target.tagName === 'IMG')) block(e);
   });
   document.addEventListener('selectstart', function(e){
-    if(onGallery(e.target)) block(e);
+    if(onPhoto(e.target)) block(e);
   });
 
   /* trackpad / ctrl + wheel zoom */
