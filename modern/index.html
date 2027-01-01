@@ -114,10 +114,10 @@ img{
   content:''; position:absolute; left:0; right:0; top:0; height:130px;
   background:linear-gradient(to bottom, rgba(20,24,35,.34) 0%, rgba(20,24,35,.15) 45%, rgba(20,24,35,0) 100%);
 }
-/* soft dark scrim above the white fade, behind the handwriting (stops at the white fade so the edge stays clean) */
+/* soft dark scrim behind the handwriting — runs all the way to the bottom edge and is fully transparent where the white fade sits (bottom ~12%), so it never ends in a hard cut line */
 .intro-hero::after{
-  content:''; position:absolute; left:0; right:0; bottom:8%; height:58%;
-  background:linear-gradient(to top, rgba(22,16,12,.52) 0%, rgba(22,16,12,.28) 38%, rgba(22,16,12,0) 72%);
+  content:''; position:absolute; left:0; right:0; bottom:0; height:66%;
+  background:linear-gradient(to top, rgba(22,16,12,0) 0%, rgba(22,16,12,0) 12%, rgba(22,16,12,.26) 22%, rgba(22,16,12,.30) 50%, rgba(22,16,12,0) 72%);
 }
 .intro-hero .ih-date, .intro-hero .ih-script{ position:relative; z-index:1; }
 .intro-hero .ih-date{
