@@ -447,6 +447,23 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
   margin:24px 0 0; text-align:center; font-family:'Noto Serif KR', serif; font-weight:400;
   font-size:13.5px; line-height:2; color:var(--ink2); letter-spacing:.01em;
 }
+.snap-event{
+  max-width:348px; margin:20px auto 0; padding:13px 14px 14px; text-align:center;
+  border:1px solid rgba(176,141,87,.24); border-radius:16px; background:var(--cream);
+}
+.snap-event .se-k{
+  display:block; margin:0 0 4px; font-family:'Cormorant Garamond', serif; font-weight:600;
+  font-size:10px; letter-spacing:.36em; text-indent:.36em; text-transform:uppercase; color:var(--gold); line-height:1.4;
+}
+.snap-event .se-t{
+  margin:0; font-family:'Noto Serif KR', serif; font-weight:400; font-size:12.5px; line-height:1.95;
+  color:var(--gold-tx); letter-spacing:.01em;
+}
+.snap-event .se-t b{ font-weight:600; color:var(--gold-tx); }
+.snap-m-note{
+  margin:12px 0 0; text-align:center; font-family:'Noto Serif KR', serif; font-weight:500;
+  font-size:12px; line-height:1.6; color:var(--gold-tx); letter-spacing:.03em;
+}
 .snap-pick{
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
   width:100%; min-height:92px; padding:16px 14px; border:1px dashed #D8C7A8; border-radius:14px;
@@ -778,6 +795,10 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
     <p class="kicker">GUEST SNAP</p>
     <h2 class="sec-title" id="snapTitle">게스트 스냅</h2>
     <p class="snap-lead">결혼식의 순간을 함께 남겨 주세요.<br>올려 주신 사진은 신랑·신부에게 소중히 전해집니다.</p>
+    <div class="snap-event">
+      <span class="se-k">GIFT EVENT</span>
+      <p class="se-t">올려 주신 분들 중 <b>신랑측 3명 · 신부측 3명</b>을 추첨해<br>총 6명께 소정의 선물을 드립니다.</p>
+    </div>
     <button type="button" class="rsvp-btn" id="snapOpen" aria-haspopup="dialog" aria-controls="snapModal">
       사진 올리기
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6.5L18.5 12 13 17.5"/></svg>
@@ -895,6 +916,7 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
     <p class="kicker">GUEST SNAP</p>
     <h2 class="rsvp-m-title" id="snapModalTitle">게스트 스냅</h2>
     <div class="rsvp-rule" aria-hidden="true"></div>
+    <p class="snap-m-note">신랑측 3명 · 신부측 3명 추첨 · 소정의 선물 증정</p>
 
     <form class="rsvp-form" id="snapForm" novalidate>
       <fieldset class="rf-group" data-group="side">
