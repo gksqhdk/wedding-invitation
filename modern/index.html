@@ -135,20 +135,18 @@ img{
 .intro-hero .ih-script span{ display:block; }
 .intro-hero .ih-script span:nth-child(2){ transform:translateX(.17em); }
 .intro-hero .ih-script span:nth-child(3){ transform:translateX(.34em); }
-/* handwriting reveal for the hero script (only when motion is allowed; otherwise the lines stay fully visible) */
-@media (prefers-reduced-motion: no-preference){
-  @keyframes ihDateIn{ from{ opacity:0; } to{ opacity:1; } }
-  @keyframes ihScriptWrite{
-    from{ clip-path:inset(-12% 100% -18% -6%); opacity:0; }
-    12%{ opacity:1; }
-    to{ clip-path:inset(-12% -6% -18% -6%); opacity:1; }
-  }
-  .intro-hero .ih-date{ animation:ihDateIn 1.4s ease .3s both; }
-  .intro-hero .ih-script span{ clip-path:inset(-12% 100% -18% -6%); opacity:0; animation:ihScriptWrite 1s ease-in-out both; }
-  .intro-hero .ih-script span:nth-child(1){ animation-duration:1.8s; animation-delay:.7s; }
-  .intro-hero .ih-script span:nth-child(2){ animation-duration:1.4s; animation-delay:2.2s; }
-  .intro-hero .ih-script span:nth-child(3){ animation-duration:1.7s; animation-delay:3.4s; }
+/* date fade-in + handwriting reveal for the hero script (always plays, even when the OS asks for reduced motion) */
+@keyframes ihDateIn{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes ihScriptWrite{
+  from{ clip-path:inset(-12% 100% -18% -6%); opacity:0; }
+  12%{ opacity:1; }
+  to{ clip-path:inset(-12% -6% -18% -6%); opacity:1; }
 }
+.intro-hero .ih-date{ animation:ihDateIn 1.4s ease .3s both; }
+.intro-hero .ih-script span{ clip-path:inset(-12% 100% -18% -6%); opacity:0; animation:ihScriptWrite 1s ease-in-out both; }
+.intro-hero .ih-script span:nth-child(1){ animation-duration:1.8s; animation-delay:.7s; }
+.intro-hero .ih-script span:nth-child(2){ animation-duration:1.4s; animation-delay:2.2s; }
+.intro-hero .ih-script span:nth-child(3){ animation-duration:1.7s; animation-delay:3.4s; }
 .intro-ctrls{ position:absolute; right:14px; bottom:18px; z-index:4; display:flex; align-items:center; gap:8px; }
 .intro-ctl{
   height:44px; min-width:44px; padding:0; display:inline-flex; align-items:center; justify-content:center;
@@ -534,7 +532,8 @@ html.rsvp-lock, html.rsvp-lock body{ overflow:hidden; }
   .page{ box-shadow:0 0 0 1px var(--line); }
 }
 @media (prefers-reduced-motion: reduce){
-  *, *::before, *::after{ animation:none !important; transition:none !important; }
+  /* everything except the opening hero date & handwriting reveal is turned off */
+  *:not(.ih-date):not(.ih-script span), *::before, *::after{ animation:none !important; transition:none !important; }
 }
 </style>
 </head>
